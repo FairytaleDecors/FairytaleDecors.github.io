@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moksh Decorations</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&family=Roboto+Slab:wght@100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <!-- Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check" />
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="images.js"></script>
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('') center/cover;
+        }
+
+        /* Floating Balloons Animation */
+        .balloon-container {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .balloon-container.left {
+            left: 30px;
+        }
+
+        .balloon-container.right {
+            right: 30px;
+        }
+
+        .balloon {
+            position: absolute;
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.15));
+        }
+
+        /* Different balloon sizes */
+        .balloon.small {
+            width: 35px;
+            height: 45px;
+        }
+
+        .balloon.medium {
+            width: 45px;
+            height: 60px;
+        }
+
+        .balloon.large {
+            width: 55px;
+            height: 75px;
+        }
+
+        /* Elegant balloon designs with metallic accents */
+        .balloon.gold {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><defs><linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23ffd700"/><stop offset="100%" style="stop-color:%23ffc107"/></linearGradient></defs><path fill="url(%23gold)" d="M50 0c27.6 0 50 22.4 50 50 0 27.6-22.4 50-50 50-27.6 0-50-22.4-50-50 0-27.6 22.4-50 50-50zm0 10c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40z"/><path fill="url(%23gold)" d="M45 100l-5 20h20l-5-20z"/><path fill="%23fff8e1" d="M35 30c2.5-2.5 7.5-2.5 10 0s2.5 7.5 0 10-7.5 2.5-10 0-2.5-7.5 0-10z"/><path fill="%23fff8e1" d="M55 40c2.5-2.5 7.5-2.5 10 0s2.5 7.5 0 10-7.5 2.5-10 0-2.5-7.5 0-10z"/></svg>');
+        }
+
+        .balloon.silver {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><defs><linearGradient id="silver" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23e0e0e0"/><stop offset="100%" style="stop-color:%23bdbdbd"/></linearGradient></defs><path fill="url(%23silver)" d="M50 0c27.6 0 50 22.4 50 50 0 27.6-22.4 50-50 50-27.6 0-50-22.4-50-50 0-27.6 22.4-50 50-50zm0 10c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40z"/><path fill="url(%23silver)" d="M45 100l-5 20h20l-5-20z"/><path fill="%23f5f5f5" d="M30 25l10 10-10 10-10-10z"/><path fill="%23f5f5f5" d="M60 35l10 10-10 10-10-10z"/></svg>');
+        }
+
+        .balloon.rose {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><defs><linearGradient id="rose" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23ffadad"/><stop offset="100%" style="stop-color:%23ff6b6b"/></linearGradient></defs><path fill="url(%23rose)" d="M50 0c27.6 0 50 22.4 50 50 0 27.6-22.4 50-50 50-27.6 0-50-22.4-50-50 0-27.6 22.4-50 50-50zm0 10c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40z"/><path fill="url(%23rose)" d="M45 100l-5 20h20l-5-20z"/><path fill="%23fff" d="M35 30c0-5 5-10 10-10s10 5 10 10-5 10-10 10-10-5-10-10z"/><path fill="%23fff" d="M55 40c0-5 5-10 10-10s10 5 10 10-5 10-10 10-10-5-10-10z"/></svg>');
+        }
+
+        .balloon.pearl {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><defs><linearGradient id="pearl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23bdb2ff"/><stop offset="100%" style="stop-color:%239d8eff"/></linearGradient></defs><path fill="url(%23pearl)" d="M50 0c27.6 0 50 22.4 50 50 0 27.6-22.4 50-50 50-27.6 0-50-22.4-50-50 0-27.6 22.4-50 50-50zm0 10c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40z"/><path fill="url(%23pearl)" d="M45 100l-5 20h20l-5-20z"/><path fill="%23fff" d="M30 25c2.5 0 5 2.5 5 5s-2.5 5-5 5-5-2.5-5-5 2.5-5 5-5z"/><path fill="%23fff" d="M60 35c2.5 0 5 2.5 5 5s-2.5 5-5 5-5-2.5-5-5 2.5-5 5-5z"/></svg>');
+        }
+
+        .balloon.mint {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><defs><linearGradient id="mint" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23caffbf"/><stop offset="100%" style="stop-color:%2396ff8a"/></linearGradient></defs><path fill="url(%23mint)" d="M50 0c27.6 0 50 22.4 50 50 0 27.6-22.4 50-50 50-27.6 0-50-22.4-50-50 0-27.6 22.4-50 50-50zm0 10c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40z"/><path fill="url(%23mint)" d="M45 100l-5 20h20l-5-20z"/><path fill="%23fff" d="M35 30l5-5 5 5-5 5z"/><path fill="%23fff" d="M55 40l5-5 5 5-5 5z"/></svg>');
+        }
+
+        .balloon.sky {
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120"><defs><linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%239bf6ff"/><stop offset="100%" style="stop-color:%2367d9ff"/></linearGradient></defs><path fill="url(%23sky)" d="M50 0c27.6 0 50 22.4 50 50 0 27.6-22.4 50-50 50-27.6 0-50-22.4-50-50 0-27.6 22.4-50 50-50zm0 10c-22.1 0-40 17.9-40 40s17.9 40 40 40 40-17.9 40-40-17.9-40-40-40z"/><path fill="url(%23sky)" d="M45 100l-5 20h20l-5-20z"/><path fill="%23fff" d="M30 25l10 0 0 10-10 0z"/><path fill="%23fff" d="M60 35l10 0 0 10-10 0z"/></svg>');
+        }
+
+        @keyframes floatBalloon {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(8px, -5px) rotate(3deg); }
+            50% { transform: translate(0, 0) rotate(0deg); }
+            75% { transform: translate(-8px, -5px) rotate(-3deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .balloon.visible {
+            opacity: 1;
+        }
+
+        /* Elegant sparkle effect */
+        .balloon::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            filter: blur(1px);
+            box-shadow: 0 0 4px rgba(255, 255, 255, 0.8);
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(1); }
+            50% { opacity: 1; transform: translateX(-50%) scale(1.3); }
+        }
+
+        /* Gallery Styles */
+        .main-display {
+            position: relative;
+            background: var(--off-white);
+            padding: 1rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            min-height: 600px;  /* Set minimum height for container */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main-display img {
+            max-width: 100%;
+            max-height: 600px;
+            width: auto;  /* Let width adjust based on aspect ratio */
+            height: auto;  /* Let height adjust based on aspect ratio */
+            object-fit: contain;  /* Changed from cover to contain */
+            transition: transform 0.3s ease;
+        }
+
+        .main-display:hover img {
+            transform: scale(1.02);
+        }
+
+        .thumbnail-grid {
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .thumbnail-grid .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: -0.5rem;
+        }
+
+        .col-lg-2-4 {
+            width: 20%;
+            flex: 0 0 20%;
+            max-width: 20%;
+            padding: 0.5rem;
+        }
+
+        .thumbnail-item {
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 0;
+            background: white;
+            min-height: 150px;  /* Set minimum height for thumbnails */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .thumbnail-item img {
+            max-width: 100%;
+            max-height: 150px;
+            width: auto;  /* Let width adjust based on aspect ratio */
+            height: auto;  /* Let height adjust based on aspect ratio */
+            object-fit: contain;  /* Changed from cover to contain */
+            transition: transform 0.3s ease;
+            display: block;
+        }
+
+        .thumbnail-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .thumbnail-item.active {
+            box-shadow: 0 0 0 3px var(--accent-color);
+        }
+
+        @media (max-width: 992px) {
+            .col-lg-2-4 {
+                width: 33.333333%;
+                flex: 0 0 33.333333%;
+                max-width: 33.333333%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-display {
+                min-height: 400px;  /* Smaller minimum height on mobile */
+            }
+            .main-display img {
+                max-height: 400px;
+            }
+            .thumbnail-item {
+                min-height: 120px;  /* Smaller minimum height on mobile */
+            }
+            .thumbnail-item img {
+                max-height: 120px;
+            }
+            .col-lg-2-4 {
+                width: 50%;
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .col-lg-2-4 {
+                width: 100%;
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+        }
+
+        body {
+            padding-top: 76px;
+        }
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .nav-link {
+            font-size: 1.1rem;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+
+        /* Navigation Bar Styles */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+            padding: 0.5rem 0;
+            min-width: 120px; /* Match the spacer width */
+        }
+
+        .navbar-toggler {
+            border: none;
+            padding: 0.5rem;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        .navbar-toggler-icon {
+            width: 1.5em;
+            height: 1.5em;
+        }
+
+        .navbar-nav {
+            margin: 0 auto;
+        }
+
+        .nav-link {
+            font-size: 1.1rem;
+            margin: 0.5rem 1rem;
+            padding: 0.5rem 1rem !important;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background-color: var(--bs-dark);
+                padding: 1rem;
+                border-radius: 0.5rem;
+                margin-top: 0.5rem;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-nav {
+                padding: 0.5rem 0;
+            }
+
+            .nav-link {
+                text-align: center;
+                margin: 0.25rem 0;
+            }
+
+            .d-none.d-lg-block {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .navbar-brand {
+                font-size: 1.25rem;
+            }
+
+            .nav-link {
+                font-size: 1rem;
+            }
+        }
+
+        /* Hero Section Responsive Styles */
+        .hero-section {
+            min-height: calc(100vh - 76px);
+            display: flex;
+            align-items: center;
+            padding: 2rem 0;
+        }
+
+        .hero-section h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            line-height: 1.2;
+        }
+
+        .hero-section .lead {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+        }
+
+        /* Gallery Responsive Styles */
+        .main-display {
+            margin: 1rem 0;
+        }
+
+        .main-display img {
+            height: clamp(300px, 50vw, 600px);
+        }
+
+        .thumbnail-grid {
+            margin: 1rem -0.5rem;
+        }
+
+        .thumbnail-item {
+            margin: 0.5rem;
+        }
+
+        .thumbnail-item img {
+            height: clamp(100px, 20vw, 150px);
+        }
+
+        /* Testimonials Responsive Styles */
+        .testimonial-card {
+            height: 100%;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        /* Contact Form Responsive Styles */
+        .booking-form {
+            padding: 1.5rem;
+        }
+
+        @media (max-width: 576px) {
+            .booking-form {
+                padding: 1rem;
+            }
+
+            .form-control {
+                font-size: 16px; /* Prevents zoom on mobile */
+            }
+        }
+
+        /* About Section Responsive Styles */
+        .about-section img {
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .about-section img {
+                margin-top: 0;
+            }
+        }
+
+        /* Footer Responsive Styles */
+        footer {
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            footer .col-md-4 {
+                margin-bottom: 1.5rem;
+                text-align: center;
+            }
+
+            footer .list-unstyled {
+                margin-bottom: 0;
+            }
+        }
+    </style>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set hero background
+            document.querySelector('.hero-section').style.backgroundImage = 
+                `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('${getImagePath('balloons', 'hero')}')`;
+            
+            // Set logo
+            document.querySelector('.logo').src = getImagePath('logo');
+            
+            // Set about image
+            document.querySelector('#about img').src = getImagePath('balloons', 'about');
+        });
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background: linear-gradient(135deg, var(--soft-red), var(--lavender)) !important;">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">MOKSH</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="balloon.html">Balloons</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pumpkin.html">Pumpkins</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="notary.html">Notary</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="d-none d-lg-block" style="width: 120px;"></div> <!-- Spacer to balance the navbar -->
+        </div>
+    </nav>
+
+    <!-- Floating Balloons -->
+    <div class="balloon-container left">
+        <div class="balloon gold large" style="left: 0; animation-delay: 0s;"></div>
+        <div class="balloon rose medium" style="left: 20px; animation-delay: 0.5s;"></div>
+        <div class="balloon pearl small" style="left: 40px; animation-delay: 1s;"></div>
+        <div class="balloon silver medium" style="left: 60px; animation-delay: 1.5s;"></div>
+        <div class="balloon mint large" style="left: 80px; animation-delay: 2s;"></div>
+        <div class="balloon sky small" style="left: 100px; animation-delay: 2.5s;"></div>
+    </div>
+    <div class="balloon-container right">
+        <div class="balloon silver large" style="right: 0; animation-delay: 0.2s;"></div>
+        <div class="balloon pearl medium" style="right: 20px; animation-delay: 0.7s;"></div>
+        <div class="balloon gold small" style="right: 40px; animation-delay: 1.2s;"></div>
+        <div class="balloon sky medium" style="right: 60px; animation-delay: 1.7s;"></div>
+        <div class="balloon rose large" style="right: 80px; animation-delay: 2.2s;"></div>
+        <div class="balloon mint small" style="right: 100px; animation-delay: 2.7s;"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="brand-container">
+            <img src="https://placehold.co/50x50" alt="Moksh Logo" class="logo">
+            <span class="business-name">Moksh</span>
+        </div>
+        <div class="container text-center">
+            <h1 class="display-1 fw-bold mb-4" data-aos="fade-up">Transform Your Events with Magic Balloons</h1>
+            <p class="lead mb-4" data-aos="fade-up" data-aos-delay="200">Creating unforgettable moments with stunning balloon decorations</p>
+            <a href="#booking" class="btn btn-custom btn-lg" data-aos="fade-up" data-aos-delay="400">Get Started</a>
+        </div>
+    </section>
+
+    <!-- What We Have Completed Section -->
+    <section id="services" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Finished Products</h2>
+            
+            <!-- Main Display Image -->
+            <div class="main-display mb-4" data-aos="fade-up">
+                <img src="" alt="Selected Balloon Decoration" class="img-fluid rounded-3 shadow" id="mainImage" style="width: 100%; height: 600px; object-fit: cover;">
+            </div>
+
+            <!-- Thumbnail Grid -->
+            <div class="thumbnail-grid" data-aos="fade-up">
+                <div class="row g-3 justify-content-center" id="thumbnailContainer">
+                    <!-- Thumbnails will be inserted here by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">What Our Clients Say</h2>
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://source.unsplash.com/random/100x100/?portrait" class="rounded-circle me-3" width="60" height="60" alt="Client">
+                            <div>
+                                <h5 class="mb-0">Sarah Johnson</h5>
+                                <small>Wedding Client</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"The balloon decorations were absolutely stunning! They transformed our venue into a magical space."</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://source.unsplash.com/random/100x100/?woman" class="rounded-circle me-3" width="60" height="60" alt="Client">
+                            <div>
+                                <h5 class="mb-0">Emily Davis</h5>
+                                <small>Birthday Party Client</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"My daughter's birthday party was a huge success thanks to the amazing balloon decorations!"</p>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="testimonial-card">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="https://source.unsplash.com/random/100x100/?man" class="rounded-circle me-3" width="60" height="60" alt="Client">
+                            <div>
+                                <h5 class="mb-0">Michael Brown</h5>
+                                <small>Corporate Event Client</small>
+                            </div>
+                        </div>
+                        <p class="mb-0">"Professional service and stunning decorations that impressed all our clients!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section id="booking" class="py-5 contact-section">
+        <div class="container">
+            <h2 class="text-center text-white mb-5" data-aos="fade-up">Book Your Event</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="booking-form-container">
+                        <iframe src="https://forms.gle/F7TXEGZGkLggq7RRA" 
+                                width="100%" 
+                                height="800" 
+                                frameborder="0" 
+                                marginheight="0" 
+                                marginwidth="0"
+                                style="border-radius: 10px; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); background: white;">
+                            Loading…
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 about-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6" data-aos="fade-right">
+                    <h2 class="section-title text-start">About Us</h2>
+                    <p class="lead">We are passionate about creating magical moments through balloon artistry.</p>
+                    <p>With over 5 years of experience in the industry, we've transformed countless events into unforgettable celebrations. Our team of skilled balloon artists combines creativity with precision to deliver stunning decorations that exceed expectations.</p>
+                    <div class="row mt-4">
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="material-symbols-outlined check-icon me-2">check</span>
+                                <span>Professional Team</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="material-symbols-outlined check-icon me-2">check</span>
+                                <span>Quality Materials</span>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="material-symbols-outlined check-icon me-2">check</span>
+                                <span>Custom Designs</span>
+                            </div>
+                            <div class="d-flex align-items-center mb-3">
+                                <span class="material-symbols-outlined check-icon me-2">check</span>
+                                <span>On-time Delivery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6" data-aos="fade-left">
+                    <img src="https://source.unsplash.com/random/800x600/?balloon-artist" class="img-fluid rounded-3" alt="Our Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="py-4 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Moksh</h5>
+                    <p>Creating magical moments with balloon artistry.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-white">Home</a></li>
+                        <li><a href="balloon.html" class="text-white">Balloons</a></li>
+                        <li><a href="pumpkin.html" class="text-white">Pumpkins</a></li>
+                        <li><a href="notary.html" class="text-white">Notary</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-phone me-2"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@moksh.com</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i> 123 Balloon Street, City</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2024 Moksh. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Balloon Animation on Scroll
+        const balloonContainers = document.querySelectorAll('.balloon-container');
+        const balloons = document.querySelectorAll('.balloon');
+        let lastScrollY = window.scrollY;
+        let scrollTimeout;
+        let isScrolling = false;
+
+        function updateBalloonPositions(scrollProgress) {
+            balloons.forEach((balloon, index) => {
+                const delay = index * 0.4; // Smoother stagger
+                const offset = delay * 12; // Reduced offset for more natural movement
+                const position = Math.min(Math.max(scrollProgress - offset, 0), 100);
+                balloon.style.bottom = `${position}%`;
+                
+                // Subtle floating movement
+                const time = Date.now() / 1000;
+                const floatX = Math.sin(time + index) * 4;
+                const floatY = Math.cos(time + index) * 2;
+                balloon.style.transform = `translate(${floatX}px, ${floatY}px)`;
+                
+                if (position > 0 && position < 100) {
+                    balloon.classList.add('visible');
+                } else {
+                    balloon.classList.remove('visible');
+                }
+            });
+        }
+
+        function handleScroll() {
+            const currentScrollY = window.scrollY;
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollProgress = (currentScrollY / maxScroll) * 100;
+            
+            isScrolling = true;
+            clearTimeout(scrollTimeout);
+            
+            updateBalloonPositions(scrollProgress);
+
+            scrollTimeout = setTimeout(() => {
+                isScrolling = false;
+                if (!isScrolling) {
+                    balloons.forEach(balloon => {
+                        balloon.classList.remove('visible');
+                    });
+                }
+            }, 250); // Slightly longer delay for smoother transitions
+
+            lastScrollY = currentScrollY;
+        }
+
+        // Continuous gentle floating animation
+        function animateBalloons() {
+            balloons.forEach((balloon, index) => {
+                const time = Date.now() / 1500; // Slower animation
+                const delay = index * 0.3;
+                const floatX = Math.sin(time + delay) * 3;
+                const floatY = Math.cos(time + delay) * 2;
+                balloon.style.transform = `translate(${floatX}px, ${floatY}px)`;
+            });
+            requestAnimationFrame(animateBalloons);
+        }
+
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('resize', () => {
+            const scrollProgress = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            updateBalloonPositions(scrollProgress);
+        });
+
+        // Start animations
+        animateBalloons();
+        handleScroll();
+
+        // Initialize gallery with images from images.js
+        document.addEventListener('DOMContentLoaded', function() {
+            const thumbnailContainer = document.getElementById('thumbnailContainer');
+            const mainImage = document.getElementById('mainImage');
+            const balloons = getAllImages('balloons');
+            
+            // Create thumbnails
+            balloons.thumbnails.forEach((image, index) => {
+                const col = document.createElement('div');
+                col.className = 'col-6 col-md-4 col-lg-2-4';
+                
+                const thumbnail = document.createElement('div');
+                thumbnail.className = 'thumbnail-item' + (index === 0 ? ' active' : '');
+                thumbnail.onclick = function() { updateMainImage(this); };
+                
+                const img = document.createElement('img');
+                img.src = getImagePath('balloons', 'thumbnails', index);
+                img.alt = `Balloon Decoration ${index + 1}`;
+                img.className = 'img-fluid rounded-2';
+                img.style.cssText = 'width: 100%; height: 150px; object-fit: cover;';
+                
+                thumbnail.appendChild(img);
+                col.appendChild(thumbnail);
+                thumbnailContainer.appendChild(col);
+            });
+
+            // Set initial main image
+            if (balloons.main.length > 0) {
+                mainImage.src = getImagePath('balloons', 'main', 0);
+                mainImage.alt = 'Balloon Decoration 1';
+            }
+        });
+
+        // Update main image function
+        function updateMainImage(thumbnail) {
+            const mainImage = document.getElementById('mainImage');
+            const thumbnailImg = thumbnail.querySelector('img');
+            
+            // Update main image source and alt text
+            mainImage.src = thumbnailImg.src;
+            mainImage.alt = thumbnailImg.alt;
+
+            // Remove active class from all thumbnails
+            document.querySelectorAll('.thumbnail-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Add active class to clicked thumbnail
+            thumbnail.classList.add('active');
+
+            // Scroll main image into view smoothly
+            mainImage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>
